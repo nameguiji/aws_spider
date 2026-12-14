@@ -1,0 +1,91 @@
+name: 每日采集
+
+on:
+  schedule:
+    # 北京时间 08:00 = UTC 00:00
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 防止定时任务和手动任务同时改写同一份数据。
+concurrency:
+  group: lan-yu-daily-data
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4 lxml
+
+      - name: 本地单元测试（不访问外网）
+        run: python -m unittest discover -s tests -v
+
+      - name: 采集（抖音 + Amazon）
+        id: scrape
+        env:
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          PYTHONUNBUFFERED: '1'
+          SCRAPER_MAX_RETRIES: '3'
+          SCRAPER_BASE_DELAY: '2'
+          AMAZON_MIN_ITEMS: '5'
+        run: python scripts/scrape_all.py
+
+      - name: 输出采集状态摘要
+        if: always()
+        run: |
+          if [ -f data/last_run_status.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('data/last_run_status.json').read_text(encoding='utf-8'))
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('## 每日采集状态\n\n')
+              f.write(f"- 北京时间：{s.get('finishedAt', '未知')}\n")
+              for name in ('douyin','amazon'):
+                  x=s.get(name,{})
+                  f.write(f"- {name}: **{x.get('status','unknown')}**；成功 {x.get('success_count',0)}，部分 {x.get('partial_count',0)}，失败 {x.get('failed_count',0)}\n")
+                  for k,v in x.get('errors',{}).items():
+                      f.write(f"  - {k}: {v}\n")
+          PY
+          else
+            echo '本轮没有生成运行状态文件。' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 提交结果和历史快照
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "数据没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 更新每日采集数据 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          # 如远端在任务期间有新提交，rebase 后最多重试推送 3 次。
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            sleep $((attempt * 2))
+          done
+          echo "推送失败，请检查 GitHub Actions 日志。"
+          exit 1
