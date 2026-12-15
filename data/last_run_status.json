@@ -1,18 +1,20 @@
 {
-  "startedAt": "2026-12-14T13:42:54+08:00",
-  "finishedAt": "2026-12-14T13:43:03+08:00",
+  "startedAt": "2026-12-16T02:17:39+08:00",
+  "finishedAt": "2026-12-16T02:17:42+08:00",
   "timezone": "Asia/Shanghai",
   "douyin": {
     "status": "not_configured",
     "message": "未配置 TIKHUB_API_KEY"
   },
   "amazon": {
-    "status": "partial",
-    "success_count": 2,
+    "status": "stale",
+    "success_count": 0,
     "partial_count": 0,
-    "failed_count": 2,
+    "failed_count": 4,
     "errors": {
-      "home-garden": "检测到验证码/机器人校验页面，停止本类目采集",
+      "pet-supplies": "检测到验证码/机器人校验页面，停止本类目采集",
+      "kitchen": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
+      "home-garden": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
       "sporting-goods": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
     }
   }
