@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T12:39:01+08:00",
-  "generatedDate": "2026-12-17",
+  "generatedAt": "2026-12-18T11:54:50+08:00",
+  "generatedDate": "2026-12-18",
   "douyin": null,
   "amazon": {
     "date": "2026-12-17",
@@ -214,11 +214,12 @@
             "url": "https://www.amazon.com/Purina-ONE-Food-Lamb-Formula/dp/B009IOCCD2/ref=zg_bs_g_pet-supplies_d_sccl_20/141-5167322-3488100?psc=1"
           }
         ],
-        "status": "success",
-        "stale": false,
+        "status": "stale",
+        "stale": true,
         "lastSuccessAt": "2026-12-17T12:38:49+08:00",
         "itemCount": 20,
-        "previousLastSuccessAt": "2026-12-14T13:42:55+08:00"
+        "previousLastSuccessAt": "2026-12-14T13:42:55+08:00",
+        "lastError": "检测到验证码/机器人校验页面，停止本类目采集"
       },
       {
         "cat": "厨房用品",
@@ -425,11 +426,12 @@
             "url": "https://www.amazon.com/Immersion-Handheld-Variable-Emulsion-Smoothies/dp/B0CPLVLFK2/ref=zg_bs_g_kitchen_d_sccl_20/141-5167322-3488100?psc=1"
           }
         ],
-        "status": "success",
-        "stale": false,
+        "status": "stale",
+        "stale": true,
         "lastSuccessAt": "2026-12-17T12:38:52+08:00",
         "itemCount": 20,
-        "previousLastSuccessAt": "2026-12-14T13:42:58+08:00"
+        "previousLastSuccessAt": "2026-12-14T13:42:58+08:00",
+        "lastError": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
       },
       {
         "cat": "家居收纳",
@@ -636,11 +638,12 @@
             "url": "https://www.amazon.com/Bedsure-Heated-Blanket-Electric-Throw/dp/B0BZR6YBHK/ref=zg_bs_g_home-garden_d_sccl_20/141-5167322-3488100?psc=1"
           }
         ],
-        "status": "success",
-        "stale": false,
+        "status": "stale",
+        "stale": true,
         "lastSuccessAt": "2026-12-17T12:38:55+08:00",
         "itemCount": 20,
-        "previousLastSuccessAt": "2026-12-13 11:26"
+        "previousLastSuccessAt": "2026-12-13 11:26",
+        "lastError": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
       },
       {
         "cat": "运动户外",
@@ -847,31 +850,42 @@
             "url": "https://www.amazon.com/Flashlight-LHKNL-Ultra-Light-Rechargeable-Waterproof/dp/B08D66HCXW/ref=zg_bs_g_sporting-goods_d_sccl_20/141-5167322-3488100?psc=1"
           }
         ],
-        "status": "success",
-        "stale": false,
+        "status": "stale",
+        "stale": true,
         "lastSuccessAt": "2026-12-17T12:38:58+08:00",
         "itemCount": 20,
-        "previousLastSuccessAt": "2026-12-13 11:26"
+        "previousLastSuccessAt": "2026-12-13 11:26",
+        "lastError": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
       }
     ],
-    "status": "success",
-    "lastAttemptAt": "2026-12-17T12:39:01+08:00",
-    "errors": {}
+    "status": "stale",
+    "lastAttemptAt": "2026-12-18T11:54:50+08:00",
+    "errors": {
+      "pet-supplies": "检测到验证码/机器人校验页面，停止本类目采集",
+      "kitchen": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
+      "home-garden": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
+      "sporting-goods": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
+    }
   },
   "runStatus": {
-    "startedAt": "2026-12-17T12:38:48+08:00",
-    "finishedAt": "2026-12-17T12:39:01+08:00",
+    "startedAt": "2026-12-18T11:54:47+08:00",
+    "finishedAt": "2026-12-18T11:54:50+08:00",
     "timezone": "Asia/Shanghai",
     "douyin": {
       "status": "not_configured",
       "message": "未配置 TIKHUB_API_KEY"
     },
     "amazon": {
-      "status": "success",
-      "success_count": 4,
+      "status": "stale",
+      "success_count": 0,
       "partial_count": 0,
-      "failed_count": 0,
-      "errors": {}
+      "failed_count": 4,
+      "errors": {
+        "pet-supplies": "检测到验证码/机器人校验页面，停止本类目采集",
+        "kitchen": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
+        "home-garden": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
+        "sporting-goods": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集"
+      }
     }
   }
 }
