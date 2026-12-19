@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T11:54:50+08:00",
-  "generatedDate": "2026-12-18",
+  "generatedAt": "2026-12-19T11:50:49+08:00",
+  "generatedDate": "2026-12-19",
   "douyin": null,
   "amazon": {
     "date": "2026-12-17",
@@ -859,7 +859,7 @@
       }
     ],
     "status": "stale",
-    "lastAttemptAt": "2026-12-18T11:54:50+08:00",
+    "lastAttemptAt": "2026-12-19T11:50:49+08:00",
     "errors": {
       "pet-supplies": "检测到验证码/机器人校验页面，停止本类目采集",
       "kitchen": "上游页面已返回拒绝/限流/验证码，停止后续请求：检测到验证码/机器人校验页面，停止本类目采集",
@@ -868,8 +868,8 @@
     }
   },
   "runStatus": {
-    "startedAt": "2026-12-18T11:54:47+08:00",
-    "finishedAt": "2026-12-18T11:54:50+08:00",
+    "startedAt": "2026-12-19T11:50:46+08:00",
+    "finishedAt": "2026-12-19T11:50:49+08:00",
     "timezone": "Asia/Shanghai",
     "douyin": {
       "status": "not_configured",
